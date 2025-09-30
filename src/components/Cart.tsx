@@ -4,6 +4,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Minus, Plus, Trash2, MessageCircle } from "lucide-react";
 import { CartItem } from "@/types/product";
+import { getWhatsAppLink } from "@/config/whatsapp";
 
 interface CartProps {
   isOpen: boolean;
@@ -19,13 +20,11 @@ export const Cart = ({ isOpen, onClose, items, onUpdateQuantity, onRemove }: Car
   const handleWhatsAppOrder = () => {
     if (items.length === 0) return;
 
-    const message = encodeURIComponent(
-      `Bonjour! Je souhaite commander:\n\n${items
-        .map((item) => `• ${item.name} x${item.quantity} - ${(item.price * item.quantity).toFixed(2)} DH`)
-        .join('\n')}\n\nTotal: ${total.toFixed(2)} DH`
-    );
+    const message = `Bonjour! Je souhaite commander:\n\n${items
+      .map((item) => `• ${item.name} x${item.quantity} - ${(item.price * item.quantity).toFixed(2)} DH`)
+      .join('\n')}\n\nTotal: ${total.toFixed(2)} DH`;
 
-    window.open(`https://wa.me/?text=${message}`, '_blank');
+    window.open(getWhatsAppLink(message), '_blank');
   };
 
   return (

@@ -9,6 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { ShoppingCart, ArrowLeft, MessageCircle } from "lucide-react";
 import { CartItem } from "@/types/product";
 import { useToast } from "@/hooks/use-toast";
+import { getWhatsAppLink } from "@/config/whatsapp";
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -69,10 +70,8 @@ const ProductDetail = () => {
   };
 
   const handleWhatsAppOrder = () => {
-    const message = encodeURIComponent(
-      `Bonjour! Je souhaite commander:\n\n• ${product.name} - ${product.price.toFixed(2)} DH\n\nMerci!`
-    );
-    window.open(`https://wa.me/?text=${message}`, '_blank');
+    const message = `Bonjour! Je souhaite commander:\n\n• ${product.name} - ${product.price.toFixed(2)} DH\n\nMerci!`;
+    window.open(getWhatsAppLink(message), '_blank');
   };
 
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
